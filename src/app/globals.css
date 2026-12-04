@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, "Cascadia Mono",
+    "Segoe UI Mono", "Roboto Mono", monospace;
+
+  --bg-canvas: #0a0a0a;
+  --bg-panel: #171717;
+  --bg-subtle: #111111;
+  --border-hairline: #262626;
+  --border-strong: #404040;
+  --border-focus: #737373;
+
+  --text-primary: #e5e5e5;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+
+  --cta-bg: #f5f5f5;
+  --cta-text: #171717;
+
+  --emerald: #34d399;
+  --emerald-bg: rgba(6, 78, 59, 0.35);
+  --emerald-border: #047857;
+
+  --amber: #fbbf24;
+  --amber-bg: rgba(120, 53, 15, 0.3);
+  --amber-border: #b45309;
+
+  --red: #f87171;
+  --red-bg: rgba(127, 29, 29, 0.3);
+  --red-border: #b91c1c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}

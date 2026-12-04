@@ -1,0 +1,148 @@
+.panel {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-panel);
+  padding: 16px;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sectionLabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.presetBtn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.methodList {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-hairline);
+}
+
+.methodItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: var(--bg-subtle);
+}
+
+.methodItem:last-child {
+  border-bottom: none;
+}
+
+.methodItemSelected {
+  background-color: #191f1c;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.checkbox {
+  margin-top: 3px;
+  accent-color: var(--emerald);
+}
+
+.methodInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.methodTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.goalBadge {
+  font-size: 11px;
+  color: var(--emerald);
+  border: 1px solid var(--emerald-border);
+  background-color: var(--emerald-bg);
+  padding: 1px 6px;
+}
+
+.methodDesc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.orderControls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.orderBadge {
+  font-size: 12px;
+  color: var(--emerald);
+  margin-right: 4px;
+}
+
+.iconBtn {
+  background-color: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footerRow {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.helperText {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.warningText {
+  color: var(--amber);
+}
+
+.runBtn {
+  background-color: var(--cta-bg);
+  color: var(--cta-text);
+  border: 1px solid var(--cta-bg);
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+}
