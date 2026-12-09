@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ComparisonView } from "@/components/ComparisonView";
 import { ImageUploader } from "@/components/ImageUploader";
+import { StatsPanel } from "@/components/StatsPanel";
 import { decodeImageFile, downloadImageData } from "@/lib/canvasHelpers";
 import { runEnhancementPipeline } from "@/lib/imageProcessing";
 import { computeImageStats } from "@/lib/imageStats";
@@ -214,6 +215,14 @@ export default function HomePage() {
         onDownload={handleDownload}
         onReset={handleReset}
       />
+
+      {result && (
+        <StatsPanel
+          beforeStats={result.beforeStats}
+          afterStats={result.afterStats}
+          steps={result.pipelineSteps}
+        />
+      )}
     </main>
   );
 }

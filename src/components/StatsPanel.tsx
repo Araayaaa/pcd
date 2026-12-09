@@ -79,7 +79,7 @@ export function StatsPanel({ beforeStats, afterStats, steps }: StatsPanelProps) 
   return (
     <section className={styles.panel} aria-label="Quantitative and Qualitative Evaluation">
       <div className={styles.headerRow}>
-        <h2 className={styles.sectionLabel}>4. Quantitative &amp; Qualitative Evaluation</h2>
+        <h2 className={styles.sectionLabel}>3. Quantitative &amp; Qualitative Evaluation</h2>
       </div>
 
       <table className={styles.table}>
