@@ -124,6 +124,8 @@ export default function HomePage() {
 
       const onError = (event: ErrorEvent) => {
         cleanup();
+        workerRef.current?.terminate();
+        workerRef.current = null;
         setProcessError(event.message || "Web Worker processing error.");
         setIsProcessing(false);
       };

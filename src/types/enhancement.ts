@@ -11,6 +11,7 @@ export type EnhancementGoal =
   | "interpretation";
 
 export type EnhancementMethodId =
+  | "noise_reduction"
   | "gamma_correction"
   | "contrast_stretching"
   | "histogram_equalization"

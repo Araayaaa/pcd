@@ -6,22 +6,31 @@ import type { EnhancementMethod, EnhancementMethodId, PipelineStep } from "@/typ
  */
 export const ENHANCEMENT_METHODS: readonly EnhancementMethod[] = [
   {
-    id: "gamma_correction",
-    label: "Gamma Correction",
+    id: "noise_reduction",
+    label: "Smoothing & Noise Reduction (Impulse + Edge-Preserving)",
     goal: "visual_quality",
-    parameters: { gamma: 0.55 },
+    parameters: { lumaStrength: 0.9, chromaStrength: 1.0, sigmaRange: 18, impulseThreshold: 24 },
     description:
-      "Non-linear power-law transform (gamma < 1) that lifts underexposed shadows while preserving bright highlights.",
-    expectedMetricNote: "Raises mean intensity in dark photos without clipping bright regions.",
+      "Applies adaptive switching median impulse removal followed by 7x7 edge-preserving luminance smoothing and joint-bilateral chroma smoothing to clean grain without blurring edges.",
+    expectedMetricNote: "Smooths flat-area noise and salt-and-pepper artifacts while keeping edges intact.",
+  },
+  {
+    id: "gamma_correction",
+    label: "Gamma Correction (Exposure-Adaptive)",
+    goal: "visual_quality",
+    parameters: { gamma: 0.58, maxToeSlope: 2.2, adaptive: 1 },
+    description:
+      "Adaptive shadow-safe power-law transform that lifts underexposed shadows automatically while avoiding over-brightening already well-exposed or B&W photos.",
+    expectedMetricNote: "Lifts dark photos cleanly while keeping well-exposed midtones balanced.",
   },
   {
     id: "contrast_stretching",
     label: "Contrast Stretching (1%–99%)",
     goal: "visual_quality",
-    parameters: { lowPercentile: 1, highPercentile: 99 },
+    parameters: { lowPercentile: 1, highPercentile: 99, maxGain: 1.65 },
     description:
-      "Stretches luminance from the 1st–99th percentile range across [0, 255] while preserving RGB ratios.",
-    expectedMetricNote: "Expands tonal range and increases standard deviation (contrast).",
+      "Stretches luminance from the 1st–99th percentile range with a gain cap and shadow-chroma protection so dark or near-black images never blow up into purple/cyan artifacts.",
+    expectedMetricNote: "Expands tonal range and increases standard deviation (contrast) safely.",
   },
   {
     id: "histogram_equalization",
@@ -34,12 +43,12 @@ export const ENHANCEMENT_METHODS: readonly EnhancementMethod[] = [
   },
   {
     id: "unsharp_mask",
-    label: "Unsharp Masking (Sharpening)",
+    label: "Unsharp Masking (Luminance Sharpening)",
     goal: "visual_quality",
-    parameters: { amount: 0.6 },
+    parameters: { amount: 0.75, threshold: 4 },
     description:
-      "Adds a weighted high-pass detail layer (original minus 3x3 Gaussian blur) to improve perceived edge crispness.",
-    expectedMetricNote: "Enhances local edge micro-contrast and visual clarity.",
+      "Adds a threshold-gated 5x5 luminance high-pass detail layer so real edges become visibly crisper without re-sharpening flat-area grain or color noise.",
+    expectedMetricNote: "Enhances edge acutance and local micro-contrast cleanly.",
   },
   {
     id: "brightness_offset",
@@ -53,6 +62,7 @@ export const ENHANCEMENT_METHODS: readonly EnhancementMethod[] = [
 ] as const;
 
 export const DEFAULT_PIPELINE_IDS: readonly EnhancementMethodId[] = [
+  "noise_reduction",
   "gamma_correction",
   "contrast_stretching",
   "unsharp_mask",
