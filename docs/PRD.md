@@ -100,7 +100,7 @@ Primary: the 3-person project group and their lecturer evaluating the assignment
 ### Constraints
 
 - Group project for 3 people. †
-- Confirmed domain & goal: **Photography** targeting **Goal 1 only** (*Meningkatkan kualitas visual bagi manusia*). ✓ user
+- Confirmed domain & goal: **Photography** targeting **Goals 1 AND 5** (*Meningkatkan kualitas visual bagi manusia* and *Memulihkan informasi citra yang rusak*). Goal 5 is evaluated with a reference-based test mode (PSNR/SSIM vs a clean reference, plus a no-reference noise estimate); same client-side architecture, no API routes, no DB. ✓ user
 - Must follow the `input -> process -> output -> download -> reset` flow with no history or persistence. ✓ user
 - Must preserve original pixel resolution in the output image (no destructive downscaling). ✓ user
 - Accepted upload formats: `JPEG`, `JPG`, `PNG` up to `10 MB` (`docs/sample/DSC06507.JPG` is ~11 MB and reserved for local testing only). ✓ user
@@ -173,7 +173,7 @@ Single Next.js application (App Router) deployed statically on Vercel with no ba
 
 ## 6. Resolved Decisions (Previously `⚠️ UNKNOWN`)
 
-- ✓ **Domain & Goal**: **Photography** only, targeting **Goal 1 only** (*Meningkatkan kualitas visual bagi manusia*).
+- ✓ **Domain & Goal**: **Photography**, targeting **Goals 1 AND 5** (*Meningkatkan kualitas visual bagi manusia*; *Memulihkan informasi citra yang rusak*). Goal 5 adds a "Mode Uji Pemulihan": uploaded image = clean reference, deterministic seeded degradation (Gaussian noise, salt-and-pepper, optional blur), restoration, then PSNR/SSIM/noise-estimate table and an ablation CSV export.
 - ✓ **Processing Method**: Classical client-side `ImageData` pixel/spatial operations (e.g., gamma/brightness correction, contrast stretching, histogram equalization, unsharp masking/sharpening) supporting multiple chained methods per run, offloaded to a Web Worker for full-resolution responsiveness (chosen over CNN for course explainability, zero backend/weight overhead, and full-resolution safety).
 - ✓ **Execution & Hosting**: Deployed on **Vercel**; 100% client-side browser processing (no Next.js API routes, avoiding Vercel's 4.5 MB default serverless payload limit while running without a local laptop).
 - ✓ **User Flow & Output**: `input -> process -> output -> download -> reset` in v1 (Download Output via `canvas.toBlob` + Reset included; no history, no persistence).

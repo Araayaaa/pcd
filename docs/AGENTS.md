@@ -10,7 +10,7 @@ Generated deterministically by Specwright. Read `PRD.md` alongside this file bef
 ## Hard Stack & Scope Constraints
 - **Selected Stack:** Next.js (App Router), React, TypeScript, CSS Modules, Browser Canvas API / ImageData (+ Web Worker), Vercel
 - **Refused Technologies (DO NOT USE):** no db needed, no server/API-route image processing, no CNN/ML backend
-- **Confirmed Domain & Goal:** Photography — Goal 1 only (*Meningkatkan kualitas visual bagi manusia*)
+- **Confirmed Domain & Goal:** Photography — Goals 1 AND 5 (*Meningkatkan kualitas visual bagi manusia*; *Memulihkan informasi citra yang rusak*). Goal 5 = reference-based "Mode Uji Pemulihan" (PSNR/SSIM/noise estimate, ablation CSV); still client-side only, Web Worker, no API routes, no DB
 
 ## Core MVP Features (In Scope)
 - **Image Upload & Preview**: Upload a local image file (`JPEG`, `JPG`, `PNG`, max `10 MB`) and render it in the browser as the 'before' image at original resolution (`docs/sample/DSC06507.JPG` is for local testing only).

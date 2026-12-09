@@ -11,6 +11,7 @@ export type EnhancementGoal =
   | "interpretation";
 
 export type EnhancementMethodId =
+  | "impulse_median"
   | "noise_reduction"
   | "gamma_correction"
   | "contrast_stretching"
@@ -58,6 +59,59 @@ export interface EnhancementResult {
   outputImageData: ImageData;
   beforeStats: ImageStats;
   afterStats: ImageStats;
+  /** Estimated luminance noise sigma (Immerkaer/MAD), no reference needed (Goal 5 without reference). */
+  beforeNoise: number;
+  afterNoise: number;
   appliedAt: string;
   durationMs: number;
+}
+
+// ---------------------------------------------------------------------------
+// Goal 5 (restoration) test mode
+// ---------------------------------------------------------------------------
+
+export type DegradationPresetId = "ringan" | "sedang" | "berat";
+
+export interface DegradationParams {
+  /** Gaussian noise standard deviation in 0-255 intensity units. */
+  sigma: number;
+  /** Salt-and-pepper density, 0-1 (fraction of pixels corrupted). */
+  saltPepperDensity: number;
+  /** Optional Gaussian blur sigma in pixels (0 = off). */
+  blurSigma: number;
+  /** PRNG seed so results are reproducible. */
+  seed: number;
+}
+
+export type RestorationVariantId = "nr_only" | "nr_unsharp" | "full";
+
+export interface QualityMetrics {
+  /** PSNR in dB vs the clean reference (Infinity for the reference itself). */
+  psnr: number;
+  /** Mean SSIM vs the clean reference (1 for the reference itself). */
+  ssim: number;
+  /** Estimated noise sigma (no reference needed). */
+  noise: number;
+}
+
+export interface RestorationEvaluation {
+  referenceNoise: number;
+  degraded: QualityMetrics;
+  restored: QualityMetrics;
+  /** True when SSIM was computed on a downscaled copy. */
+  ssimDownscaled: boolean;
+  ssimWidth: number;
+  ssimHeight: number;
+}
+
+export interface AblationRow {
+  preset: DegradationPresetId;
+  variant: RestorationVariantId;
+  psnrDegraded: number;
+  psnrRestored: number;
+  ssimDegraded: number;
+  ssimRestored: number;
+  noiseDegraded: number;
+  noiseRestored: number;
+  pass: boolean;
 }

@@ -1,0 +1,16 @@
+flowchart TD
+  A1([Mulai]) --> A2[Unggah citra JPEG/JPG/PNG, maks 10 MB]
+  A2 --> A3{Validasi tipe dan ukuran}
+  A3 -- tidak valid --> A2
+  A3 -- valid --> A4[Decode ke Canvas lalu ImageData, resolusi penuh]
+  A4 --> A5[Hitung statistik awal: mean, stdDev, entropy, min/max, estimasi noise]
+  A5 --> A6[Atur kekuatan NLM dari estimasi noise]
+  A6 --> A7[Web Worker: Switching Median impuls]
+  A7 --> A8[Noise Reduction NLM adaptif]
+  A8 --> A9[Gamma Correction]
+  A9 --> A10[Contrast Stretching]
+  A10 --> A11[Unsharp Mask]
+  A11 --> A12[Hitung statistik akhir dan estimasi noise]
+  A12 --> A13[Tampilkan Before / After + tabel evaluasi + catatan kualitatif]
+  A13 --> A14[Unduh PNG/JPG resolusi penuh]
+  A14 --> A15([Reset])

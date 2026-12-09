@@ -6,14 +6,22 @@ import { ImageUploader } from "@/components/ImageUploader";
 import { StatsPanel } from "@/components/StatsPanel";
 import { decodeImageFile, downloadImageData } from "@/lib/canvasHelpers";
 import { runEnhancementPipeline } from "@/lib/imageProcessing";
-import { computeImageStats } from "@/lib/imageStats";
-import { buildPipelineSteps, DEFAULT_PIPELINE_IDS } from "@/lib/methods";
+import { computeImageStats, estimateNoise } from "@/lib/imageStats";
+import { buildCombinedSteps } from "@/lib/restoration";
 import { validateImageFile } from "@/lib/validation";
 import type { EnhancementResult, PipelineStep, SourceImage } from "@/types/enhancement";
-import type { WorkerRequest, WorkerResponse } from "@/workers/imageProcessor.worker";
+import type { EnhanceRequest, WorkerResponse } from "@/workers/imageProcessor.worker";
 import styles from "./page.module.css";
 
-const DEFAULT_STEPS = buildPipelineSteps(DEFAULT_PIPELINE_IDS);
+/** Combined Goal 1 + 5 pipeline, tuned to the noise measured on the upload. */
+function stepsFor(image: SourceImage): PipelineStep[] {
+  const noise = estimateNoise({
+    data: image.imageData.data,
+    width: image.width,
+    height: image.height,
+  });
+  return buildCombinedSteps(noise);
+}
 
 export default function HomePage() {
   const [sourceImage, setSourceImage] = useState<SourceImage | null>(null);
@@ -53,6 +61,12 @@ export default function HomePage() {
       steps
     );
     const afterStats = computeImageStats(output.data);
+    const beforeNoise = estimateNoise({
+      data: image.imageData.data,
+      width: image.width,
+      height: image.height,
+    });
+    const afterNoise = estimateNoise(output);
     const outputImageData = new ImageData(
       new Uint8ClampedArray(output.data),
       output.width,
@@ -63,6 +77,8 @@ export default function HomePage() {
       outputImageData,
       beforeStats,
       afterStats,
+      beforeNoise,
+      afterNoise,
       appliedAt: new Date().toISOString(),
       durationMs: Math.round(performance.now() - start),
     });
@@ -72,10 +88,11 @@ export default function HomePage() {
     (image: SourceImage) => {
       setProcessError(null);
       setIsProcessing(true);
+      const steps = stepsFor(image);
 
       if (typeof Worker === "undefined") {
         try {
-          runOnMainThread(image, DEFAULT_STEPS);
+          runOnMainThread(image, steps);
         } catch (err) {
           setProcessError(err instanceof Error ? err.message : "Processing failed.");
         } finally {
@@ -101,7 +118,7 @@ export default function HomePage() {
 
       const onMessage = (event: MessageEvent<WorkerResponse>) => {
         const data = event.data;
-        if (data.id !== requestId) return;
+        if (data.kind !== "enhance" || data.id !== requestId) return;
         cleanup();
 
         if (data.error) {
@@ -113,10 +130,12 @@ export default function HomePage() {
         const outputBytes = new Uint8ClampedArray(data.outputBuffer);
         const outputImageData = new ImageData(outputBytes, data.width, data.height);
         setResult({
-          pipelineSteps: DEFAULT_STEPS,
+          pipelineSteps: steps,
           outputImageData,
           beforeStats: data.beforeStats,
           afterStats: data.afterStats,
+          beforeNoise: data.beforeNoise,
+          afterNoise: data.afterNoise,
           appliedAt: new Date().toISOString(),
           durationMs: data.durationMs,
         });
@@ -134,12 +153,13 @@ export default function HomePage() {
       worker.addEventListener("message", onMessage);
       worker.addEventListener("error", onError);
 
-      const payload: WorkerRequest = {
+      const payload: EnhanceRequest = {
+        kind: "enhance",
         id: requestId,
         width: image.width,
         height: image.height,
         buffer: pixelCopy.buffer,
-        steps: DEFAULT_STEPS,
+        steps,
       };
 
       worker.postMessage(payload, [pixelCopy.buffer]);
@@ -220,6 +240,8 @@ export default function HomePage() {
         <StatsPanel
           beforeStats={result.beforeStats}
           afterStats={result.afterStats}
+          beforeNoise={result.beforeNoise}
+          afterNoise={result.afterNoise}
           steps={result.pipelineSteps}
         />
       )}

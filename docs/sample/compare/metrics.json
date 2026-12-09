@@ -1,0 +1,105 @@
+{
+  "timingsSeconds": {
+    "1_no_denoise": 1.309,
+    "2_h14": 17.329,
+    "3_h18": 19.708,
+    "4_h22": 17.654
+  },
+  "rows": [
+    {
+      "variant": "Original",
+      "entropy": 6.596,
+      "wall": {
+        "mean": 52.9,
+        "std": 9.67,
+        "noise": 6.71
+      },
+      "slide_text": {
+        "mean": 111.4,
+        "std": 18.05,
+        "noise": 6.97
+      },
+      "dark_hair": {
+        "mean": 14.1,
+        "std": 6.78,
+        "noise": 5.8
+      }
+    },
+    {
+      "variant": "Pipeline, no NLM",
+      "entropy": 7.656,
+      "wall": {
+        "mean": 151.2,
+        "std": 22.31,
+        "noise": 17.82
+      },
+      "slide_text": {
+        "mean": 229.6,
+        "std": 21.76,
+        "noise": 9.96
+      },
+      "dark_hair": {
+        "mean": 47,
+        "std": 28.54,
+        "noise": 26.33
+      }
+    },
+    {
+      "variant": "NLM h=14",
+      "entropy": 7.454,
+      "wall": {
+        "mean": 153.1,
+        "std": 12.31,
+        "noise": 3.43
+      },
+      "slide_text": {
+        "mean": 231.6,
+        "std": 19.39,
+        "noise": 4.02
+      },
+      "dark_hair": {
+        "mean": 46.5,
+        "std": 10.78,
+        "noise": 4.12
+      }
+    },
+    {
+      "variant": "NLM h=18",
+      "entropy": 7.451,
+      "wall": {
+        "mean": 153.1,
+        "std": 11.94,
+        "noise": 2.72
+      },
+      "slide_text": {
+        "mean": 231.7,
+        "std": 19.05,
+        "noise": 3.5
+      },
+      "dark_hair": {
+        "mean": 46.6,
+        "std": 10.36,
+        "noise": 3.37
+      }
+    },
+    {
+      "variant": "NLM h=22",
+      "entropy": 7.45,
+      "wall": {
+        "mean": 153.1,
+        "std": 11.74,
+        "noise": 2.33
+      },
+      "slide_text": {
+        "mean": 231.7,
+        "std": 18.74,
+        "noise": 3.06
+      },
+      "dark_hair": {
+        "mean": 46.6,
+        "std": 10.18,
+        "noise": 3.03
+      }
+    }
+  ]
+}

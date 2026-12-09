@@ -6,13 +6,28 @@ import type { EnhancementMethod, EnhancementMethodId, PipelineStep } from "@/typ
  */
 export const ENHANCEMENT_METHODS: readonly EnhancementMethod[] = [
   {
-    id: "noise_reduction",
-    label: "Smoothing & Noise Reduction (Impulse + Edge-Preserving)",
-    goal: "visual_quality",
-    parameters: { lumaStrength: 0.9, chromaStrength: 1.0, sigmaRange: 18, impulseThreshold: 24 },
+    id: "impulse_median",
+    label: "Switching Median (Salt & Pepper)",
+    goal: "restoration",
+    parameters: {},
     description:
-      "Applies adaptive switching median impulse removal followed by 7x7 edge-preserving luminance smoothing and joint-bilateral chroma smoothing to clean grain without blurring edges.",
-    expectedMetricNote: "Smooths flat-area noise and salt-and-pepper artifacts while keeping edges intact.",
+      "Replaces only isolated pure-black/pure-white impulse pixels with the median of their clean neighbours; all other pixels stay untouched.",
+    expectedMetricNote: "Removes salt-and-pepper impulses (Goal 5) without blurring clean detail.",
+  },
+  {
+    id: "noise_reduction",
+    label: "Non-Local Means Denoising",
+    goal: "visual_quality",
+    parameters: {
+      h: 14,
+      searchRadius: 3,
+      patchRadius: 1,
+      lumaStrength: 0.9,
+      chromaStrength: 1.0,
+    },
+    description:
+      "Applies fast patch-based Non-Local Means (NLM) denoising in YUV space so repeating textures and sharp edges stay crisp while flat-area grain and color noise are smoothed.",
+    expectedMetricNote: "Reduces sensor grain and chroma speckles via patch similarity without blurring edges.",
   },
   {
     id: "gamma_correction",
